@@ -1,3 +1,4 @@
+---
 apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
@@ -33,22 +34,22 @@ spec:
         - name: status
           value: initiating
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
     - name: clone-argocd-repository
       taskRef:
         kind: ClusterTask
         name: git-clone
       params:
         - name: url
-          value: "$(params.argocd-git-url)"
+          value: $(params.argocd-git-url)
       workspaces:
         - name: output
           workspace: working-directory
@@ -61,15 +62,15 @@ spec:
         - name: status
           value: initiating
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - clone-argocd-repository
     - name: destroy-aap-instance
@@ -77,15 +78,15 @@ spec:
         name: destroy-aap-instance
       params:
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - update-servicenow-ticket-destroy
       workspaces:
@@ -98,15 +99,15 @@ spec:
         - name: status
           value: initiating
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - destroy-aap-instance
     - name: update-servicenow-ticket-complete
@@ -116,15 +117,15 @@ spec:
         - name: status
           value: complete # ensure to add a comment saying it can take upto 10 minutes for the instance to be fully available
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - update-servicenow-ticket-deployed
   finally:
@@ -135,16 +136,16 @@ spec:
         - name: status
           value: initiating
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       when:
         - input: $(tasks.status)
           operator: in
-          values: ["Failed"]
+          values: [Failed]

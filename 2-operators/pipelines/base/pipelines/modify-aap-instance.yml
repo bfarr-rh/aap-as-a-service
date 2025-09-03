@@ -1,3 +1,4 @@
+---
 apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
@@ -31,31 +32,31 @@ spec:
         - name: status
           value: updating
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
     - name: modify-aap-instance
       taskRef:
         name: modify-aap-instance
       params:
         - name: maxHosts
-          value: "$(params.maxHosts)"
+          value: $(params.maxHosts)
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - update-servicenow-ticket-updating
     - name: update-servicenow-ticket-complete
@@ -65,15 +66,15 @@ spec:
         - name: status
           value: complete # ensure to add a comment saying it can take upto 10 minutes for the instance to be fully available
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - modify-aap-instance
   finally:
@@ -84,16 +85,16 @@ spec:
         - name: status
           value: initiating
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       when:
         - input: $(tasks.status)
           operator: in
-          values: ["Failed"]
+          values: [Failed]

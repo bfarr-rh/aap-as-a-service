@@ -1,3 +1,4 @@
+---
 # WIP
 # This should:
 # 1. Deploy an AAP instance, specific to the ServiceNow incident that was raised
@@ -7,11 +8,11 @@ kind: Task
 metadata:
   annotations:
     tekton.dev/displayName: Customize the AAP instance
-    tekton.dev/pipelines.minVersion: 0.17.0
+    tekton.dev/pipelines.minVersion: "0.17.0"
     tekton.dev/tags: aap
   name: customise-aap-instance
   labels:
-    app.kubernetes.io/version: '0.1'
+    app.kubernetes.io/version: "0.1"
     operator.tekton.dev/operand-name: openshift-pipelines-addons
     operator.tekton.dev/provider-type: ahussey
 spec:

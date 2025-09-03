@@ -1,3 +1,4 @@
+---
 # WIP
 # This task should:
 # 1. create CRD instances to create an organization within the AAP instance
@@ -9,11 +10,11 @@ kind: Task
 metadata:
   annotations:
     tekton.dev/displayName: Update Max Hosts for Organization
-    tekton.dev/pipelines.minVersion: 0.17.0
+    tekton.dev/pipelines.minVersion: "0.17.0"
     tekton.dev/tags: aap
   name: modify-aap-instance
   labels:
-    app.kubernetes.io/version: '0.1'
+    app.kubernetes.io/version: "0.1"
     operator.tekton.dev/operand-name: openshift-pipelines-addons
     operator.tekton.dev/provider-type: ahussey
 spec:

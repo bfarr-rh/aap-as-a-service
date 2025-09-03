@@ -1,3 +1,4 @@
+---
 apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
@@ -38,22 +39,22 @@ spec:
         - name: message
           value: initiating
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
     - name: clone-argocd-repository
       taskRef:
         kind: ClusterTask
         name: git-clone
       params:
         - name: url
-          value: "$(params.argocd-git-url)"
+          value: $(params.argocd-git-url)
       workspaces:
         - name: output
           workspace: working-directory
@@ -66,15 +67,15 @@ spec:
         - name: message
           value: preparing
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - clone-argocd-repository
     - name: prepare-aap-instance
@@ -82,15 +83,15 @@ spec:
         name: prepare-aap-instance
       params:
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - update-servicenow-ticket-deploy
       workspaces:
@@ -101,19 +102,19 @@ spec:
         name: customise-aap-instance
       params:
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
         - name: isAlreadyDefined
-          value: "$(tasks.prepare-aap-instance.results.instance-already-defined)"
+          value: $(tasks.prepare-aap-instance.results.instance-already-defined)
         - name: appUrl
-          value: "$(tasks.prepare-aap-instance.results.app-url)"
+          value: $(tasks.prepare-aap-instance.results.app-url)
       runAfter:
         - prepare-aap-instance
       workspaces:
@@ -124,17 +125,17 @@ spec:
         name: deploy-aap-instance
       params:
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
         - name: isAlreadyDefined
-          value: "$(tasks.prepare-aap-instance.results.instance-already-defined)"
+          value: $(tasks.prepare-aap-instance.results.instance-already-defined)
       runAfter:
         - customise-aap-instance
       workspaces:
@@ -147,15 +148,15 @@ spec:
         - name: message
           value: deployed
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - deploy-aap-instance
     - name: conduct-day1-ops
@@ -163,23 +164,23 @@ spec:
         name: conduct-day1-ops
       params:
         - name: maxHosts
-          value: "$(params.maxHosts)"
+          value: $(params.maxHosts)
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
         - name: isAlreadyDefined
-          value: "$(tasks.prepare-aap-instance.results.instance-already-defined)"
+          value: $(tasks.prepare-aap-instance.results.instance-already-defined)
         - name: adminPassword
-          value: "$(tasks.deploy-aap-instance.results.controller-admin-password)"
+          value: $(tasks.deploy-aap-instance.results.controller-admin-password)
         - name: appUrl
-          value: "$(tasks.prepare-aap-instance.results.app-url)"
+          value: $(tasks.prepare-aap-instance.results.app-url)
       runAfter:
         - update-servicenow-ticket-deployed
       workspaces:
@@ -194,15 +195,15 @@ spec:
         - name: message
           value: day1
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - conduct-day1-ops
     - name: conduct-day2-ops
@@ -210,21 +211,21 @@ spec:
         name: conduct-day2-ops
       params:
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
         - name: isAlreadyDefined
-          value: "$(tasks.prepare-aap-instance.results.instance-already-defined)"
+          value: $(tasks.prepare-aap-instance.results.instance-already-defined)
         - name: hubAdminPassword
-          value: "$(tasks.deploy-aap-instance.results.hub-admin-password)"
+          value: $(tasks.deploy-aap-instance.results.hub-admin-password)
         - name: appUrl
-          value: "$(tasks.prepare-aap-instance.results.app-url)"
+          value: $(tasks.prepare-aap-instance.results.app-url)
       runAfter:
         - update-servicenow-ticket-deployed
     - name: update-servicenow-ticket-day2-complete
@@ -234,15 +235,15 @@ spec:
         - name: message
           value: day2
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - conduct-day2-ops
     - name: update-servicenow-ticket-complete
@@ -262,15 +263,15 @@ spec:
               Username: admin
               Password: $(tasks.deploy-aap-instance.results.eda-admin-password)
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       runAfter:
         - update-servicenow-ticket-day1-complete
         - update-servicenow-ticket-day2-complete
@@ -282,16 +283,16 @@ spec:
         - name: message
           value: failed
         - name: serviceNowIncidentID
-          value: "$(params.serviceNowIncidentID)"
+          value: $(params.serviceNowIncidentID)
         - name: owner
-          value: "$(params.owner)"
+          value: $(params.owner)
         - name: branchName
-          value: "$(params.branchName)"
+          value: $(params.branchName)
         - name: teamName
-          value: "$(params.teamName)"
+          value: $(params.teamName)
         - name: instanceID
-          value: "$(params.instanceID)"
+          value: $(params.instanceID)
       when:
         - input: $(tasks.status)
           operator: in
-          values: ["Failed"]
+          values: [Failed]

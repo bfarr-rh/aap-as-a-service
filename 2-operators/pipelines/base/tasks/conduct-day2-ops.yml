@@ -1,3 +1,4 @@
+---
 # WIP
 # This task should:
 # 1. create CRD instances to create an organization within the AAP instance
@@ -9,11 +10,11 @@ kind: Task
 metadata:
   annotations:
     tekton.dev/displayName: Conduct Day2 Operations
-    tekton.dev/pipelines.minVersion: 0.17.0
+    tekton.dev/pipelines.minVersion: "0.17.0"
     tekton.dev/tags: aap
   name: conduct-day2-ops
   labels:
-    app.kubernetes.io/version: '0.1'
+    app.kubernetes.io/version: "0.1"
     operator.tekton.dev/operand-name: openshift-pipelines-addons
     operator.tekton.dev/provider-type: ahussey
 spec:
@@ -83,15 +84,15 @@ spec:
           -X GET \
           -H 'Accept: application/json' \
           https://${TEAM_NAME}-hub-${INSTANCE_ID}.${APP_URL}/api/galaxy/pulp/api/v3/status/)
-  
+
           if [[ "${HUB_AVAILABLE_RESULT}" != *"Application is not available"* ]] && [[ "${CONTROLLER_AVAILABLE_RESULT}" != *"Not Found"* ]]; then
             HUB_AVAILABLE=true
           fi
-  
+
           if [[ "${HUB_AVAILABLE_RESULT}" == *"Application is not available"* ]] || [[ "${CONTROLLER_AVAILABLE_RESULT}" == *"Not Found"* ]]; then
             echo "Private Automation Hub not available yet"
           fi
-  
+
           sleep 10
         done
 
