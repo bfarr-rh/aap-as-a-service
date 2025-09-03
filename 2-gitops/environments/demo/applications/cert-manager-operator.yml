@@ -9,7 +9,7 @@ metadata:
 spec:
   destination:
     namespace: cert-manager-operator
-    server: 'https://kubernetes.default.svc'
+    server: https://kubernetes.default.svc
   project: default
   source:
     path: 2-operators/certmanager/overlays/stable-v1

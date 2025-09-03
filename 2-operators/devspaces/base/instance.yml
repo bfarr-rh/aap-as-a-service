@@ -17,7 +17,7 @@ spec:
       externalDb: false
       postgresDb: dbche
       postgresHostName: postgres
-      postgresPort: '5432'
+      postgresPort: "5432"
       pvc:
         claimSize: 1Gi
     metrics:

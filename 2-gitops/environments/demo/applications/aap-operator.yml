@@ -9,7 +9,7 @@ metadata:
 spec:
   destination:
     namespace: aap-infra
-    server: 'https://kubernetes.default.svc'
+    server: https://kubernetes.default.svc
   project: default
   source:
     path: 2-operators/aap/overlays/stable-2.4

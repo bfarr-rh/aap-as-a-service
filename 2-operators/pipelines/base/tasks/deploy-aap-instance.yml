@@ -1,3 +1,4 @@
+---
 # WIP
 # This should:
 # 1. Deploy an AAP instance, specific to the ServiceNow incident that was raised
@@ -7,11 +8,11 @@ kind: Task
 metadata:
   annotations:
     tekton.dev/displayName: Deploy a AAP instance
-    tekton.dev/pipelines.minVersion: 0.17.0
+    tekton.dev/pipelines.minVersion: "0.17.0"
     tekton.dev/tags: aap
   name: deploy-aap-instance
   labels:
-    app.kubernetes.io/version: '0.1'
+    app.kubernetes.io/version: "0.1"
     operator.tekton.dev/operand-name: openshift-pipelines-addons
     operator.tekton.dev/provider-type: ahussey
 spec:
@@ -121,7 +122,7 @@ spec:
           fi
           sleep 10
         done
-      
+
         AAP_EDA_SECRETS_AVAILABLE="false"
         while [[ "${AAP_EDA_SECRETS_AVAILABLE}" == "false" ]]; do
           GET_SECRET_RESULT=$(oc get secret ${BRANCH_NAME}-${TEAM_NAME}-${INSTANCE_ID}-eda-admin-password -n ${BRANCH_NAME}-${TEAM_NAME} -o jsonpath="{.data.password}" | base64 -d | tee $(results.eda-admin-password.path) || echo "resources not available")
@@ -133,7 +134,7 @@ spec:
           fi
           sleep 10
         done
-        
+
         oc get route ${BRANCH_NAME}-${TEAM_NAME}-${INSTANCE_ID}-controller -n ${BRANCH_NAME}-${TEAM_NAME} -o jsonpath='{.status.ingress[0].host}' | tee $(results.controller-url.path)
         oc get route ${BRANCH_NAME}-${TEAM_NAME}-${INSTANCE_ID}-hub -n ${BRANCH_NAME}-${TEAM_NAME} -o jsonpath='{.status.ingress[0].host}' | tee $(results.hub-url.path)
         oc get route ${BRANCH_NAME}-${TEAM_NAME}-${INSTANCE_ID}-eda -n ${BRANCH_NAME}-${TEAM_NAME} -o jsonpath='{.status.ingress[0].host}' | tee $(results.eda-url.path)

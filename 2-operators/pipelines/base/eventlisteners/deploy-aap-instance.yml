@@ -1,3 +1,4 @@
+---
 apiVersion: triggers.tekton.dev/v1beta1
 kind: EventListener
 metadata:
@@ -13,7 +14,7 @@ spec:
         - ref:
             name: cel
           params:
-            - name: "overlays"
+            - name: overlays
               value:
                 - key: owner
                   expression: body.author

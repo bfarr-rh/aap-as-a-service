@@ -1,3 +1,4 @@
+---
 # WIP
 # This should:
 # 1. Update a ServiceNow incident with a specific status about the AAP instance being managed
@@ -6,34 +7,34 @@ kind: Task
 metadata:
   annotations:
     tekton.dev/displayName: Update ServiceNow Incident
-    tekton.dev/pipelines.minVersion: 0.17.0
+    tekton.dev/pipelines.minVersion: "0.17.0"
     tekton.dev/tags: aap, servicenow
   name: update-servicenow-ticket
   labels:
-    app.kubernetes.io/version: '0.1'
+    app.kubernetes.io/version: "0.1"
     operator.tekton.dev/operand-name: openshift-pipelines-addons
     operator.tekton.dev/provider-type: ahussey
 spec:
   params:
-  - name: serviceNowIncidentID
-    description: The ServiceNow Incident ID number
-    type: string
-  - name: owner
-    description: The requester of the AAP instance
-    type: string
-  - name: branchName
-    description: The name of the Branch the requester belongs to
-    type: string
-  - name: teamName
-    description: The name of the Team the requester belongs to
-    type: string
-  - name: instanceID
-    description: The unique number associated with this instance
-    type: string
-  - name: message
-    description: The message to put in the ServiceNow Incident
-    type: string
-    default: ""
+    - name: serviceNowIncidentID
+      description: The ServiceNow Incident ID number
+      type: string
+    - name: owner
+      description: The requester of the AAP instance
+      type: string
+    - name: branchName
+      description: The name of the Branch the requester belongs to
+      type: string
+    - name: teamName
+      description: The name of the Team the requester belongs to
+      type: string
+    - name: instanceID
+      description: The unique number associated with this instance
+      type: string
+    - name: message
+      description: The message to put in the ServiceNow Incident
+      type: string
+      default: ""
   steps:
     - name: update-incident
       resources: {}
@@ -55,7 +56,7 @@ spec:
               key: instance
       image: >-
         registry.redhat.io/devspaces/udi-rhel8:latest
-      script: |
+      script: |-
         #!/usr/bin/env bash
         set -euxo pipefail
         export SERVICE_NOW_INCIDENT_ID="$(params.serviceNowIncidentID)"
